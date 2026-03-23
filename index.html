@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay's Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --fss-navy: #1e3a8a;
+            --fss-blue: #1e40af;
+            --fss-light-blue: #0066cc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .fss-navy {
+            background-color: var(--fss-navy);
+        }
+
+        .fss-navy-text {
+            color: var(--fss-navy);
+        }
+
+        .fss-blue {
+            background-color: var(--fss-blue);
+        }
+
+        .fss-blue-text {
+            color: var(--fss-blue);
+        }
+
+        .fss-light-blue-text {
+            color: var(--fss-light-blue);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .profile-cover {
+            height: 180px;
+            background: linear-gradient(135deg, var(--fss-navy) 0%, var(--fss-blue) 100%);
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: absolute;
+            bottom: -60px;
+            left: 30px;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        .profile-header {
+            padding: 80px 30px 30px;
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .profile-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .status-badge {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .profile-status-text {
+            color: #10b981;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .profile-department {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #e5e7eb;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #6b7280;
+        }
+
+        .icon-btn:hover {
+            background-color: #f3f4f6;
+            border-color: var(--fss-light-blue);
+            color: var(--fss-light-blue);
+        }
+
+        .cta-button {
+            background-color: var(--fss-navy);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--fss-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(30, 58, 138, 0.25);
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 40px;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 30px;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 16px 0;
+            color: #9ca3af;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            color: var(--fss-navy);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--fss-light-blue);
+        }
+
+        .tab:hover {
+            color: var(--fss-blue);
+        }
+
+        .section-content {
+            padding: 0 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.1);
+            border-color: var(--fss-light-blue);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--fss-navy);
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .card-description {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .skill-tag {
+            background-color: #f0f4ff;
+            color: var(--fss-light-blue);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--fss-light-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--fss-navy);
+            transform: translateX(4px);
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #e5e7eb;
+            margin: 24px 0;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .sidebar-item {
+            padding: 12px 24px;
+            color: #6b7280;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .sidebar-item:hover {
+            color: var(--fss-navy);
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--fss-light-blue);
+            padding-left: 21px;
+        }
+
+        .sidebar-item.active {
+            color: var(--fss-navy);
+            background-color: #f0f4ff;
+            border-left: 3px solid var(--fss-light-blue);
+            padding-left: 21px;
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+            padding: 0 0 60px 0;
+        }
+
+        .profile-card-container {
+            background: white;
+            border-radius: 8px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin: 24px;
+        }
+
+        .about-section {
+            padding: 30px;
+        }
+
+        .about-item {
+            margin-bottom: 24px;
+        }
+
+        .about-label {
+            color: var(--fss-navy);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .about-value {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .footer {
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 24px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 13px;
+            margin-left: 280px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-bottom: 1px solid #e5e7eb;
+                border-right: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .footer {
+                margin-left: 0;
+            }
+
+            .profile-header {
+                padding: 80px 20px 20px;
+            }
+
+            .tab-navigation,
+            .section-content {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .profile-image {
+                left: 20px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar hidden md:block">
+        <div style="padding: 0 24px; margin-bottom: 32px;">
+            <div style="font-size: 20px; font-weight: 700; color: var(--fss-navy); display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-shield"></i> FSS
+            </div>
+        </div>
+
+        <nav style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="#feed" class="sidebar-item active">
+                <i class="fas fa-home"></i> Feed
+            </a>
+            <a href="#about" class="sidebar-item">
+                <i class="fas fa-user"></i> About
+            </a>
+            <a href="#skills" class="sidebar-item">
+                <i class="fas fa-star"></i> Skills
+            </a>
+            <a href="#projects" class="sidebar-item">
+                <i class="fas fa-briefcase"></i> Projects
+            </a>
+            <a href="#contact" class="sidebar-item">
+                <i class="fas fa-envelope"></i> Contact
+            </a>
+        </nav>
+
+        <div class="divider" style="margin: 32px 0;"></div>
+
+        <div style="padding: 0 24px;">
+            <div style="color: #9ca3af; font-size: 12px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase;">Resources</div>
+            <a href="#" class="sidebar-item" style="padding: 10px 0;">
+                <i class="fas fa-question-circle"></i> Help
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Profile Card Section -->
+        <div class="profile-card-container fade-in">
+            <div class="profile-cover"></div>
+            <div class="profile-image">
+                <i class="fas fa-user fss-navy-text"></i>
+            </div>
+
+            <div class="profile-header">
+                <div class="profile-name">Jay</div>
+                <div class="profile-status">
+                    <div class="status-badge"></div>
+                    <span class="profile-status-text">Available for work</span>
+                </div>
+                <div class="profile-department">
+                    Digital Transformation & AI Risk Management Lead<br>
+                    Financial Supervisory Service
+                </div>
+
+                <div class="action-buttons">
+                    <button class="icon-btn" title="Like">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <button class="icon-btn" title="Bookmark">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                    <button class="cta-button" style="width: 100%;">
+                        Get in touch
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <div class="tab active" onclick="switchTab('feed')">Feed</div>
+                <div class="tab" onclick="switchTab('about')">About</div>
+                <div class="tab" onclick="switchTab('skills')">Skills</div>
+                <div class="tab" onclick="switchTab('projects')">Projects</div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="section-content">
+                <!-- Feed Tab -->
+                <div id="feed-content" class="tab-content fade-in">
+                    <div class="card">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--fss-navy), var(--fss-blue)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                J
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #1a1a1a; font-size: 14px;">Jay</div>
+                                <div style="color: #9ca3af; font-size: 12px;">금융감독원 · Digital Finance Bureau</div>
+                            </div>
+                        </div>
+                        <div class="card-description">
+                            금융감독원 디지털금융총괄국에서 디지털 전환과 AI 위험관리를 총괄하고 있습니다. 금융 분야의 디지털 혁신과 안전한 AI 활용을 위한 정책·제도를 연구합니다.
+                        </div>
+                        <div style="display: flex; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e5e7eb; color: #9ca3af; font-size: 12px;">
+                            <span><i class="far fa-heart"></i> 24</span>
+                            <span><i class="far fa-comment"></i> 3 comments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Tab -->
+                <div id="about-content" class="tab-content" style="display: none;">
+                    <div class="about-section">
+                        <div class="about-item">
+                            <div class="about-label">Organization</div>
+                            <div class="about-value">금융감독원 (Financial Supervisory Service)</div>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-label">Department</div>
+                            <div class="about-value">디지털금융총괄국 (Digital Finance Bureau)</div>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-label">Role</div>
+                            <div class="about-value">Digital Transformation & AI Risk Management Lead</div>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-label">Bio</div>
+                            <div class="about-value">
+                                금융감독원의 디지털금융총괄국에서 디지털 전환과 AI 위험관리를 총괄합니다. 금융 분야의 디지털 혁신과 안전한 AI 활용을 위한 정책·제도 연구를 주도합니다.
+                            </div>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-label">Focus Areas</div>
+                            <div class="about-value" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                <span class="skill-tag">AI Governance</span>
+                                <span class="skill-tag">Digital Transformation</span>
+                                <span class="skill-tag">FinTech Regulation</span>
+                                <span class="skill-tag">Data Governance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Tab -->
+                <div id="skills-content" class="tab-content" style="display: none;">
+                    <div class="skill-grid" style="padding: 0 0 30px 0;">
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 40px; height: 40px; background: #f0f4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fss-light-blue); font-size: 18px;">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="card-title" style="margin: 0;">AI Risk Management</div>
+                            </div>
+                            <div class="card-description">Framework development, governance models, and compliance strategies for AI systems in financial institutions.</div>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 40px; height: 40px; background: #f0f4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fss-light-blue); font-size: 18px;">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="card-title" style="margin: 0;">Digital Transformation</div>
+                            </div>
+                            <div class="card-description">Strategic planning and implementation of digital initiatives across financial sector organizations.</div>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 40px; height: 40px; background: #f0f4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fss-light-blue); font-size: 18px;">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="card-title" style="margin: 0;">Data Governance</div>
+                            </div>
+                            <div class="card-description">Architecture, quality standards, security protocols, and regulatory compliance for financial data systems.</div>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 40px; height: 40px; background: #f0f4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fss-light-blue); font-size: 18px;">
+                                    <i class="fas fa-scale-balanced"></i>
+                                </div>
+                                <div class="card-title" style="margin: 0;">FinTech Regulation</div>
+                            </div>
+                            <div class="card-description">Policy framework development and regulatory oversight of financial technology innovation.</div>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 40px; height: 40px; background: #f0f4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fss-light-blue); font-size: 18px;">
+                                    <i class="fas fa-landmark"></i>
+                                </div>
+                                <div class="card-title" style="margin: 0;">Financial Policy</div>
+                            </div>
+                            <div class="card-description">Strategic policy development and stakeholder engagement for financial sector modernization.</div>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 40px; height: 40px; background: #f0f4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fss-light-blue); font-size: 18px;">
+                                    <i class="fas fa-shield"></i>
+                                </div>
+                                <div class="card-title" style="margin: 0;">Risk Management</div>
+                            </div>
+                            <div class="card-description">Systemic risk assessment, mitigation strategies, and financial stability monitoring.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Tab -->
+                <div id="projects-content" class="tab-content" style="display: none;">
+                    <div class="project-grid" style="padding: 0 0 30px 0;">
+                        <div class="card">
+                            <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 48px; height: 48px; min-width: 48px; background: linear-gradient(135deg, var(--fss-navy), var(--fss-blue)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <div class="card-title" style="margin: 0;">AI Risk Management Framework</div>
+                                    <div class="card-subtitle" style="margin: 0;">Comprehensive governance model</div>
+                                </div>
+                            </div>
+                            <div class="card-description">
+                                Developed comprehensive governance framework for AI systems in financial sector. Includes risk assessment models, compliance guidelines, and monitoring mechanisms.
+                            </div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">AI Governance</span>
+                                <span class="skill-tag">Risk Assessment</span>
+                                <span class="skill-tag">Compliance</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 48px; height: 48px; min-width: 48px; background: linear-gradient(135deg, var(--fss-navy), var(--fss-blue)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="card-title" style="margin: 0;">Digital Transformation Initiative</div>
+                                    <div class="card-subtitle" style="margin: 0;">Sector-wide modernization</div>
+                                </div>
+                            </div>
+                            <div class="card-description">
+                                Led strategic digital transformation across financial sector. Established roadmaps, change management programs, and technology adoption frameworks.
+                            </div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Strategy</span>
+                                <span class="skill-tag">Implementation</span>
+                                <span class="skill-tag">Change Mgmt</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 48px; height: 48px; min-width: 48px; background: linear-gradient(135deg, var(--fss-navy), var(--fss-blue)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div>
+                                    <div class="card-title" style="margin: 0;">Financial Data Governance</div>
+                                    <div class="card-subtitle" style="margin: 0;">Data quality and security</div>
+                                </div>
+                            </div>
+                            <div class="card-description">
+                                Established data governance framework for financial institutions. Covers data quality standards, security protocols, and regulatory compliance requirements.
+                            </div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Data Architecture</span>
+                                <span class="skill-tag">Security</span>
+                                <span class="skill-tag">Governance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div style="background: white; margin: 24px; padding: 30px; border-radius: 8px; border: 1px solid #e5e7eb;">
+            <div style="font-size: 18px; font-weight: 600; color: var(--fss-navy); margin-bottom: 20px;">
+                <i class="fas fa-envelope" style="margin-right: 10px;"></i>Get In Touch
+            </div>
+            <div style="color: #4b5563; margin-bottom: 20px; line-height: 1.6;">
+                Interested in discussing digital transformation, AI governance, or financial innovation? Let's connect!
+            </div>
+            <div class="contact-links">
+                <a href="mailto:bbbaae@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i> bbbaae@gmail.com
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2026 Jay. All rights reserved. | Digital Transformation & AI Risk Management</p>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + '-content').style.display = 'block';
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Sidebar active state
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.sidebar-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Action button interactions
+        document.querySelector('.cta-button').addEventListener('click', function() {
+            const email = prompt('Great! How can I reach you?', 'your.email@example.com');
+            if (email) {
+                window.location.href = `mailto:bbbaae@gmail.com?subject=Interest%20in%20Collaboration&body=Hi%20Jay,%0A%0AI'm%20interested%20in%20discussing%20potential%20collaboration.%0A%0AReach%20me%20at:%20${encodeURIComponent(email)}`;
+            }
+        });
+
+        // Like button
+        document.querySelector('.icon-btn').addEventListener('click', function() {
+            this.querySelector('i').classList.toggle('far');
+            this.querySelector('i').classList.toggle('fas');
+            this.style.color = this.querySelector('i').classList.contains('fas') ? '#ef4444' : '#6b7280';
+        });
+    </script>
+</body>
+</html>
